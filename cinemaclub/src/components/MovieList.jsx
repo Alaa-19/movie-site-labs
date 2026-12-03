@@ -11,6 +11,7 @@ function MovieList() {
         available={true}
         popular={true}
         genre="Sci-Fi"
+        duration={260}
       />
       <MovieCard
         title="Toy Story"
@@ -19,6 +20,7 @@ function MovieList() {
         available={false}
         popular={false}
         genre="Animation"
+        duration={120}
       />
       <MovieCard
         title="Parasite"
@@ -27,6 +29,7 @@ function MovieList() {
         available={true}
         popular={false}
         genre="Drama"
+        duration={150}
       />
     </section>
   );
