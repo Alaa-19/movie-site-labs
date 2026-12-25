@@ -8,7 +8,9 @@ function App() {
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [visibleCount, setVisibleCount] = useState(4);
+  const [ratings, setRatings] =useState({});
 
+  
   const topRated = movies.filter(movie => movie.rating >= 8.7);
 
   const genres = movies
@@ -27,10 +29,23 @@ function App() {
 
   function toggleAvailable() {
     setOnlyAvailable(!onlyAvailable);
+    setVisibleCount(4);
   }
 
   function showMore() {
     setVisibleCount(visibleCount + 4);
+  }
+
+  function handleGenre(genre) {
+    setSelectedGenre(genre);
+    setVisibleCount(4);
+  }
+
+  function handleRate(movieId, star)
+  {
+    const current = ratings[movieId] ?? 0;
+    const newRating = star !== current ? star : 0;
+    setRatings({...ratings, [movieId]:newRating});
   }
 
   return (
@@ -42,7 +57,7 @@ function App() {
           <p>סרטים שכדאי לראות — הישנים הטובים והחדשים.</p>
         </section>
 
-        <MovieList title="הכי מדורגים" movies={topRated} />
+        <MovieList title="הכי מדורגים" movies={topRated} ratings={ratings} onRate={handleRate} />
 
         <div className="toolbar">
           <button
@@ -56,7 +71,7 @@ function App() {
 
           <button
             className={selectedGenre === "all" ? "btn btn--active" : "btn"}
-            onClick={() => setSelectedGenre("all")}
+            onClick={() => handleGenre("all")}
           >
             הכל
           </button>
@@ -64,7 +79,7 @@ function App() {
             <button
               key={genre}
               className={selectedGenre === genre ? "btn btn--active" : "btn"}
-              onClick={() => setSelectedGenre(genre)}
+              onClick={() => handleGenre(genre)}
             >
               {genre}
             </button>
@@ -74,6 +89,8 @@ function App() {
         <MovieList
           title={`כל הסרטים (${shownMovies.length})`}
           movies={visibleMovies}
+          ratings={ratings} 
+          onRate={handleRate}
         />
 
         {visibleCount < shownMovies.length && (
